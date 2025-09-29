@@ -1,0 +1,1 @@
+{"name":"listener_agent","version":"0.1.0","entry":"app/main.py","loop":true,"permissions":["fs:read","net:local"],"env":{"LOG_LEVEL":"info"}}

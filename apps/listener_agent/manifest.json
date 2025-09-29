@@ -1,0 +1,11 @@
+﻿{
+  "name": "listener_agent",
+  "version": "0.1.0",
+  "entry": "app/main.py",
+  "loop": true,
+  "permissions": ["fs:read", "net:local"],
+  "env": {
+    "PYTHONPATH": "C:\\Users\\User\\Desktop\\mechanological_builder\\src",
+    "REDIS_URL": "redis://localhost:6379"
+  }
+}

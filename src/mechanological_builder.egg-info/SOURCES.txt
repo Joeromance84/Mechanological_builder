@@ -1,0 +1,37 @@
+pyproject.toml
+src/mb/__init__.py
+src/mb/ai_system_core.py
+src/mb/main.backup.py
+src/mb/main.py
+src/mb/packager.py
+src/mb/core/delegate_router.py
+src/mb/engines/__init__.py
+src/mb/engines/audit_logger.py
+src/mb/engines/crypto_manager.py
+src/mb/engines/governance_intrusion_containment.py
+src/mb/engines/platform_api_engine.py
+src/mb/engines/code_engine/__init__.py
+src/mb/engines/code_engine/code_generator.py
+src/mb/engines/code_engine/code_organizer.py
+src/mb/engines/dataset_engine/__init__.py
+src/mb/engines/dataset_engine/adapters.py
+src/mb/engines/dataset_engine/dataset_mirror.py
+src/mb/engines/dataset_engine/dataset_reverse_engineer.py
+src/mb/engines/dataset_engine/simulation_engine.py
+src/mb/engines/security engine/execution_guard.py
+src/mb/engines/speech engine/speech_delegate.py
+src/mb/engines/ui engine/ui_router.py
+src/mb/orchestrator/__init__.py
+src/mb/orchestrator/api.py
+src/mb/orchestrator/orchestrator.py
+src/mb/runtime/__init__.py
+src/mb/runtime/app_manager.py
+src/mechanological_builder.egg-info/PKG-INFO
+src/mechanological_builder.egg-info/SOURCES.txt
+src/mechanological_builder.egg-info/dependency_links.txt
+src/mechanological_builder.egg-info/requires.txt
+src/mechanological_builder.egg-info/top_level.txt
+tests/test_governance.py
+tests/test_governance_audit_events.py
+tests/test_governance_intrusion_containment.py
+tests/test_snapshots.py

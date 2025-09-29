@@ -1,0 +1,61 @@
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:21:00.441484Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:21:00.445836Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:21:01.101182Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:21:01.105889Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:21:01.706056Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:21:01.710444Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:26:53.968168Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:26:53.973597Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:26:56.179732Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:26:56.184776Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:26:58.369728Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:26:58.374908Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:26:59.541297Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:26:59.545474Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:27:03.325104Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:27:03.329376Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:27:59.372877Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:27:59.377120Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:28:27.090326Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:30:27.360303Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:30:27.364459Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:31:05.298872Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:31:05.303218Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:31:58.143647Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:31:58.148170Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:31:58.450939Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:31:58.454869Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:33:34.683924Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:33:34.688441Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:33:34.876963Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:33:34.881054Z"}
+{"event": {"event": "app_stopped", "app": "listener_agent"}, "timestamp": "2025-09-20T04:33:55.407956Z"}
+{"event": {"event": "app_uninstalled", "app": "listener_agent"}, "timestamp": "2025-09-20T04:33:55.408402Z"}
+{"event": {"event": "app_installed", "app": "listener_agent", "path": "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent"}, "timestamp": "2025-09-20T04:33:55.429132Z"}
+{"event": {"event": "app_starting", "app": "listener_agent", "cmd": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent\\app/main.py", "cwd": "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent", "env_overrides": {"LOG_LEVEL": "info"}}, "timestamp": "2025-09-20T04:33:55.445396Z"}
+{"event": {"event": "process_spawned", "app": "listener_agent", "pid": 1736, "cmd": ["C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent\\app/main.py"]}, "timestamp": "2025-09-20T04:33:55.450028Z"}
+{"event": {"event": "app_started", "app": "listener_agent", "pid": 1736}, "timestamp": "2025-09-20T04:33:55.450129Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:33:56.124245Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:33:56.129034Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T04:46:03.348047Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T04:46:03.352498Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:03:06.384684Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:03:06.389106Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:05:51.071383Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:05:51.075924Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:06:43.307053Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:06:43.311907Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:07:20.248644Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:07:20.253318Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:08:32.781828Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:08:32.787360Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:15:25.575248Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:15:25.579952Z"}
+{"event": {"event": "app_manager_initialized", "apps_dir": "apps"}, "timestamp": "2025-09-20T05:15:51.114550Z"}
+{"event": {"event": "supervisor_started"}, "timestamp": "2025-09-20T05:15:51.119365Z"}
+{"event": {"event": "app_stopped", "app": "listener_agent"}, "timestamp": "2025-09-20T05:15:51.146222Z"}
+{"event": {"event": "app_uninstalled", "app": "listener_agent"}, "timestamp": "2025-09-20T05:15:51.147490Z"}
+{"event": {"event": "app_installed", "app": "listener_agent", "path": "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent"}, "timestamp": "2025-09-20T05:15:51.176145Z"}
+{"event": {"event": "app_starting", "app": "listener_agent", "cmd": "C:\\Users\\User\\Desktop\\mechanological_builder\\venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent\\app/main.py", "cwd": "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent", "env_overrides": {"LOG_LEVEL": "info"}}, "timestamp": "2025-09-20T05:15:51.191535Z"}
+{"event": {"event": "process_spawned", "app": "listener_agent", "pid": 2280, "cmd": ["C:\\Users\\User\\Desktop\\mechanological_builder\\venv\\Scripts\\python.exe", "C:\\Users\\User\\Desktop\\mechanological_builder\\apps\\listener_agent\\app/main.py"]}, "timestamp": "2025-09-20T05:15:51.195922Z"}
+{"event": {"event": "app_started", "app": "listener_agent", "pid": 2280}, "timestamp": "2025-09-20T05:15:51.195987Z"}

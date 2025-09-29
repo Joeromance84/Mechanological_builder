@@ -1,0 +1,38 @@
+{
+  "builder": {
+    "name": "mechanological_builder",
+    "version": "1.0.0",
+    "orchestrator": { "loop": true, "self_reflective": true, "log_path": "metadata/logs/orchestrator.log" }
+  },
+  "channels": {
+    "platform_api_engine": {
+      "entry": "mb.engines.platform_api_engine.platform_delegate",
+      "aspects": ["response_generation", "platform_integration"],
+      "permissions": ["net:api", "fs:read"]
+    },
+    "dataset_engine": {
+      "entry": "mb.engines.dataset_engine.dataset_reverse_engineer.reverse_engineer_datasets",
+      "aspects": ["mirroring", "reverse_engineering", "sample_generation"],
+      "permissions": ["fs:read", "fs:write", "net:redis"]
+    },
+    "simulation_engine": {
+      "entry": "mb.engines.dataset_engine.simulation_engine.simulate",
+      "aspects": ["what_if", "emergence", "mutation"],
+      "permissions": ["fs:write", "sandbox:exec"]
+    }
+  },
+  "modes": {
+    "creative_mode": {
+      "description": "Blend platform responses, reverse-engineering, and simulation.",
+      "weights": {
+        "platform_api_engine.response_generation": 0.4,
+        "dataset_engine.reverse_engineering": 0.3,
+        "simulation_engine.emergence": 0.3
+      }
+    }
+  },
+  "rules": {
+    "mode_switching": { "manual": true, "auto": { "enabled": true, "trigger_metrics": ["performance_drop"], "cooldown_seconds": 30 } },
+    "evolution": { "enabled": true, "mutation_rate": 0.05, "selection_metric": "innovation_score", "archive_path": "metadata/modes/evolved/" }
+  }
+}

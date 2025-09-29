@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: mechanological_builder
+Version: 0.1.0
+Requires-Dist: pytest>=8.4.2
+Requires-Dist: pytest-asyncio>=1.2.0
+Requires-Dist: pytest-insta>=0.3.0
+Requires-Dist: pytest-cov>=7.0.0
+Requires-Dist: fastapi>=0.115.4
+Requires-Dist: structlog>=24.4.0
+Requires-Dist: redis>=5.1.1
+Requires-Dist: pydantic>=2.9.2
+Requires-Dist: uvicorn>=0.32.0
+Requires-Dist: python-dotenv>=1.0.1

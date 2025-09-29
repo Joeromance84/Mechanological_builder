@@ -1,0 +1,148 @@
+import json
+import threading
+import uuid
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+# -------------------------
+# Persistent Knowledge Base
+# -------------------------
+
+class PersistentKnowledgeBase:
+    def __init__(self, storage_file: str = "persistent_kb.json"):
+        self.storage_path = Path(storage_file)
+        self.lock = threading.Lock()
+        self._data = {
+            "goals": [],
+            "tasks": [],
+            "snapshots": [],
+            "events": []
+        }
+        self._load()
+
+    def _load(self):
+        if self.storage_path.exists():
+            with self.storage_path.open("r", encoding="utf-8") as f:
+                try:
+                    self._data = json.load(f)
+                except json.JSONDecodeError:
+                    print("[PKB] Warning: JSON decode error, starting fresh.")
+                    self._data = {"goals": [], "tasks": [], "snapshots": [], "events": []}
+
+    def _save(self):
+        with self.lock:
+            with self.storage_path.open("w", encoding="utf-8") as f:
+                json.dump(self._data, f, indent=2)
+
+    def save_goal(self, goal: Dict[str, Any]) -> str:
+        with self.lock:
+            goal_id = str(uuid.uuid4())
+            goal["id"] = goal_id
+            self._data["goals"].append(goal)
+            self._save()
+            return goal_id
+
+    def get_goals(self) -> List[Dict[str, Any]]:
+        with self.lock:
+            return list(self._data["goals"])
+
+    def save_task(self, task: Dict[str, Any]) -> str:
+        with self.lock:
+            task_id = str(uuid.uuid4())
+            task["id"] = task_id
+            self._data["tasks"].append(task)
+            self._save()
+            return task_id
+
+    def get_tasks(self) -> List[Dict[str, Any]]:
+        with self.lock:
+            return list(self._data["tasks"])
+
+    def save_snapshot(self, snapshot: Dict[str, Any]) -> str:
+        with self.lock:
+            snapshot_id = str(uuid.uuid4())
+            snapshot["id"] = snapshot_id
+            self._data["snapshots"].append(snapshot)
+            self._save()
+            return snapshot_id
+
+    def get_snapshots(self) -> List[Dict[str, Any]]:
+        with self.lock:
+            return list(self._data["snapshots"])
+
+    def log_event(self, event: Dict[str, Any]) -> None:
+        with self.lock:
+            self._data["events"].append(event)
+            self._save()
+
+    def get_events(self) -> List[Dict[str, Any]]:
+        with self.lock:
+            return list(self._data["events"])
+
+
+# -------------------------
+# Base AI Agent
+# -------------------------
+
+class BaseAIAgent:
+    def __init__(self, role: str, pkb: PersistentKnowledgeBase):
+        self.role = role
+        self.pkb = pkb
+        self.memory: Dict[str, Any] = {}  # Agent-specific persistent memory
+        self.inbox: List[Dict[str, Any]] = []  # Messages received
+
+    def receive_message(self, msg: Dict[str, Any]):
+        self.inbox.append(msg)
+
+    def send_message(self, recipient: "BaseAIAgent", msg: Dict[str, Any]):
+        recipient.receive_message(msg)
+
+    def process(self):
+        # Agent-specific logic; to be overridden
+        # For example, process inbox or generate outputs
+        while self.inbox:
+            msg = self.inbox.pop(0)
+            # Simple echo logic for demo
+            print(f"[{self.role}] received message: {msg}")
+            # Log message processing event
+            self.pkb.log_event({
+                "agent": self.role,
+                "action": "processed_message",
+                "message": msg
+            })
+
+
+# -------------------------
+# Agent Manager
+# -------------------------
+
+class AIAgentManager:
+    def __init__(self, pkb: PersistentKnowledgeBase):
+        self.pkb = pkb
+        self.agents: Dict[str, BaseAIAgent] = {}
+
+    def register_agent(self, agent: BaseAIAgent):
+        self.agents[agent.role] = agent
+        self.pkb.log_event({
+            "manager": "register_agent",
+            "agent_role": agent.role
+        })
+
+    def send_message(self, sender_role: str, recipient_role: str, msg: Dict[str, Any]):
+        sender = self.agents.get(sender_role)
+        recipient = self.agents.get(recipient_role)
+        if sender and recipient:
+            sender.send_message(recipient, msg)
+            self.pkb.log_event({
+                "manager": "send_message",
+                "from": sender_role,
+                "to": recipient_role,
+                "message": msg
+            })
+        else:
+            print(f"[Manager] Agent not found: sender={sender_role} recipient={recipient_role}")
+
+    def run_all(self):
+        # Run each agent's process method
+        for agent in self.agents.values():
+            agent.process()

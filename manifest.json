@@ -1,0 +1,7 @@
+{
+  "name": "Mechanological Builder",
+  "version": "0.2.0",
+  "env": {
+    "REDIS_URL": "redis://localhost:6379"
+  }
+}

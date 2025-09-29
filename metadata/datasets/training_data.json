@@ -1,0 +1,14 @@
+[
+  {
+    "instruction": "Idea 2?",
+    "response": "Handwriting OCR + sketch to text",
+    "source_stream": "ai_platform",
+    "timestamp": "2025-09-20T19:46:00Z",
+    "meta": {
+      "tags": [
+        "seed",
+        "ocr"
+      ]
+    }
+  }
+]

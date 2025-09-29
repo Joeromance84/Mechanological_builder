@@ -1,0 +1,793 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Mechanological Builder",
+                 "version":  "0.2.0"
+             },
+    "paths":  {
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health Check",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/apk/install":  {
+                                       "post":  {
+                                                    "summary":  "Install App",
+                                                    "operationId":  "install_app_apk_install_post",
+                                                    "requestBody":  {
+                                                                        "content":  {
+                                                                                        "multipart/form-data":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/Body_install_app_apk_install_post"
+                                                                                                                               }
+                                                                                                                }
+                                                                                    },
+                                                                        "required":  true
+                                                                    },
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "Successful Response",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              },
+                                                                      "422":  {
+                                                                                  "description":  "Validation Error",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                }
+                                   },
+                  "/apk/uninstall/{name}":  {
+                                                "delete":  {
+                                                               "summary":  "Uninstall App",
+                                                               "operationId":  "uninstall_app_apk_uninstall__name__delete",
+                                                               "parameters":  [
+                                                                                  {
+                                                                                      "name":  "name",
+                                                                                      "in":  "path",
+                                                                                      "required":  true,
+                                                                                      "schema":  {
+                                                                                                     "type":  "string",
+                                                                                                     "title":  "Name"
+                                                                                                 }
+                                                                                  }
+                                                                              ],
+                                                               "responses":  {
+                                                                                 "200":  {
+                                                                                             "description":  "Successful Response",
+                                                                                             "content":  {
+                                                                                                             "application/json":  {
+                                                                                                                                      "schema":  {
+
+                                                                                                                                                 }
+                                                                                                                                  }
+                                                                                                         }
+                                                                                         },
+                                                                                 "422":  {
+                                                                                             "description":  "Validation Error",
+                                                                                             "content":  {
+                                                                                                             "application/json":  {
+                                                                                                                                      "schema":  {
+                                                                                                                                                     "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                 }
+                                                                                                                                  }
+                                                                                                         }
+                                                                                         }
+                                                                             }
+                                                           }
+                                            },
+                  "/apk/start/{name}":  {
+                                            "post":  {
+                                                         "summary":  "Start App",
+                                                         "operationId":  "start_app_apk_start__name__post",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "name",
+                                                                                "in":  "path",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Name"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Successful Response",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   },
+                                                                           "422":  {
+                                                                                       "description":  "Validation Error",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     }
+                                        },
+                  "/apk/stop/{name}":  {
+                                           "post":  {
+                                                        "summary":  "Stop App",
+                                                        "operationId":  "stop_app_apk_stop__name__post",
+                                                        "parameters":  [
+                                                                           {
+                                                                               "name":  "name",
+                                                                               "in":  "path",
+                                                                               "required":  true,
+                                                                               "schema":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Name"
+                                                                                          }
+                                                                           }
+                                                                       ],
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                          "422":  {
+                                                                                      "description":  "Validation Error",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/apk/status/{name}":  {
+                                             "get":  {
+                                                         "summary":  "Status App",
+                                                         "operationId":  "status_app_apk_status__name__get",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "name",
+                                                                                "in":  "path",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Name"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Successful Response",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   },
+                                                                           "422":  {
+                                                                                       "description":  "Validation Error",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     }
+                                         },
+                  "/apk/list":  {
+                                    "get":  {
+                                                "summary":  "List Apps",
+                                                "operationId":  "list_apps_apk_list_get",
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  "Successful Response",
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          }
+                                                                          }
+                                                              }
+                                            }
+                                },
+                  "/tasks":  {
+                                 "post":  {
+                                              "summary":  "Submit Task",
+                                              "operationId":  "submit_task_tasks_post",
+                                              "requestBody":  {
+                                                                  "content":  {
+                                                                                  "application/json":  {
+                                                                                                           "schema":  {
+                                                                                                                          "$ref":  "#/components/schemas/TaskRequest"
+                                                                                                                      }
+                                                                                                       }
+                                                                              },
+                                                                  "required":  true
+                                                              },
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        },
+                                                                "422":  {
+                                                                            "description":  "Validation Error",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                             },
+                  "/apk/package":  {
+                                       "post":  {
+                                                    "summary":  "Apk Package",
+                                                    "operationId":  "apk_package_apk_package_post",
+                                                    "requestBody":  {
+                                                                        "content":  {
+                                                                                        "application/json":  {
+                                                                                                                 "schema":  {
+                                                                                                                                "$ref":  "#/components/schemas/PackageRequest"
+                                                                                                                            }
+                                                                                                             }
+                                                                                    },
+                                                                        "required":  true
+                                                                    },
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "Successful Response",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              },
+                                                                      "422":  {
+                                                                                  "description":  "Validation Error",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                }
+                                   },
+                  "/datasets/mirror":  {
+                                           "post":  {
+                                                        "summary":  "Datasets Mirror",
+                                                        "operationId":  "datasets_mirror_datasets_mirror_post",
+                                                        "requestBody":  {
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/MirrorRequest"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        },
+                                                                            "required":  true
+                                                                        },
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                          "422":  {
+                                                                                      "description":  "Validation Error",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/datasets/reverse":  {
+                                            "post":  {
+                                                         "summary":  "Datasets Reverse",
+                                                         "operationId":  "datasets_reverse_datasets_reverse_post",
+                                                         "requestBody":  {
+                                                                             "content":  {
+                                                                                             "application/json":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/ReverseEngineerRequest"
+                                                                                                                                 }
+                                                                                                                  }
+                                                                                         },
+                                                                             "required":  true
+                                                                         },
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Successful Response",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   },
+                                                                           "422":  {
+                                                                                       "description":  "Validation Error",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     }
+                                        },
+                  "/datasets/simulate":  {
+                                             "post":  {
+                                                          "summary":  "Datasets Simulate",
+                                                          "operationId":  "datasets_simulate_datasets_simulate_post",
+                                                          "requestBody":  {
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/SimulateRequest"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          },
+                                                                              "required":  true
+                                                                          },
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "Successful Response",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    },
+                                                                            "422":  {
+                                                                                        "description":  "Validation Error",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/datasets/stats":  {
+                                          "get":  {
+                                                      "summary":  "Datasets Stats",
+                                                      "operationId":  "datasets_stats_datasets_stats_get",
+                                                      "responses":  {
+                                                                        "200":  {
+                                                                                    "description":  "Successful Response",
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                      },
+                  "/orchestrator/mode":  {
+                                             "post":  {
+                                                          "tags":  [
+                                                                       "orchestrator"
+                                                                   ],
+                                                          "summary":  "Switch Mode",
+                                                          "operationId":  "switch_mode_orchestrator_mode_post",
+                                                          "requestBody":  {
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/ModeSwitchRequest"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          },
+                                                                              "required":  true
+                                                                          },
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "Successful Response",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    },
+                                                                            "422":  {
+                                                                                        "description":  "Validation Error",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/orchestrator/orchestrate":  {
+                                                    "post":  {
+                                                                 "tags":  [
+                                                                              "orchestrator"
+                                                                          ],
+                                                                 "summary":  "Orchestrate",
+                                                                 "operationId":  "orchestrate_orchestrator_orchestrate_post",
+                                                                 "requestBody":  {
+                                                                                     "content":  {
+                                                                                                     "application/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "$ref":  "#/components/schemas/OrchestrateRequest"
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                                 },
+                                                                                     "required":  true
+                                                                                 },
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "Successful Response",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                           }
+                                                                                           },
+                                                                                   "422":  {
+                                                                                               "description":  "Validation Error",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                           }
+                                                                                           }
+                                                                               }
+                                                             }
+                                                },
+                  "/orchestrator/status":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "orchestrator"
+                                                                    ],
+                                                           "summary":  "Status",
+                                                           "operationId":  "status_orchestrator_status_get",
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "Successful Response",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "Body_install_app_apk_install_post":  {
+                                                                                 "properties":  {
+                                                                                                    "file":  {
+                                                                                                                 "type":  "string",
+                                                                                                                 "format":  "binary",
+                                                                                                                 "title":  "File"
+                                                                                                             }
+                                                                                                },
+                                                                                 "type":  "object",
+                                                                                 "required":  [
+                                                                                                  "file"
+                                                                                              ],
+                                                                                 "title":  "Body_install_app_apk_install_post"
+                                                                             },
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "MirrorRequest":  {
+                                                             "properties":  {
+                                                                                "stream_name":  {
+                                                                                                    "type":  "string",
+                                                                                                    "title":  "Stream Name"
+                                                                                                },
+                                                                                "input_text":  {
+                                                                                                   "type":  "string",
+                                                                                                   "title":  "Input Text"
+                                                                                               },
+                                                                                "output_text":  {
+                                                                                                    "type":  "string",
+                                                                                                    "title":  "Output Text"
+                                                                                                },
+                                                                                "meta":  {
+                                                                                             "anyOf":  [
+                                                                                                           {
+                                                                                                               "additionalProperties":  true,
+                                                                                                               "type":  "object"
+                                                                                                           },
+                                                                                                           {
+                                                                                                               "type":  "null"
+                                                                                                           }
+                                                                                                       ],
+                                                                                             "title":  "Meta"
+                                                                                         }
+                                                                            },
+                                                             "type":  "object",
+                                                             "required":  [
+                                                                              "stream_name",
+                                                                              "input_text",
+                                                                              "output_text"
+                                                                          ],
+                                                             "title":  "MirrorRequest"
+                                                         },
+                                       "ModeSwitchRequest":  {
+                                                                 "properties":  {
+                                                                                    "mode_name":  {
+                                                                                                      "type":  "string",
+                                                                                                      "title":  "Mode Name"
+                                                                                                  }
+                                                                                },
+                                                                 "type":  "object",
+                                                                 "required":  [
+                                                                                  "mode_name"
+                                                                              ],
+                                                                 "title":  "ModeSwitchRequest"
+                                                             },
+                                       "OrchestrateRequest":  {
+                                                                  "properties":  {
+                                                                                     "input_data":  {
+                                                                                                        "title":  "Input Data"
+                                                                                                    },
+                                                                                     "context":  {
+                                                                                                     "anyOf":  [
+                                                                                                                   {
+                                                                                                                       "additionalProperties":  true,
+                                                                                                                       "type":  "object"
+                                                                                                                   },
+                                                                                                                   {
+                                                                                                                       "type":  "null"
+                                                                                                                   }
+                                                                                                               ],
+                                                                                                     "title":  "Context"
+                                                                                                 },
+                                                                                     "mode_name":  {
+                                                                                                       "anyOf":  [
+                                                                                                                     {
+                                                                                                                         "type":  "string"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "type":  "null"
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                       "title":  "Mode Name"
+                                                                                                   }
+                                                                                 },
+                                                                  "type":  "object",
+                                                                  "required":  [
+                                                                                   "input_data"
+                                                                               ],
+                                                                  "title":  "OrchestrateRequest"
+                                                              },
+                                       "PackageRequest":  {
+                                                              "properties":  {
+                                                                                 "src_dir":  {
+                                                                                                 "type":  "string",
+                                                                                                 "title":  "Src Dir"
+                                                                                             },
+                                                                                 "out_dir":  {
+                                                                                                 "type":  "string",
+                                                                                                 "title":  "Out Dir",
+                                                                                                 "default":  "apps"
+                                                                                             },
+                                                                                 "bundle_name":  {
+                                                                                                     "anyOf":  [
+                                                                                                                   {
+                                                                                                                       "type":  "string"
+                                                                                                                   },
+                                                                                                                   {
+                                                                                                                       "type":  "null"
+                                                                                                                   }
+                                                                                                               ],
+                                                                                                     "title":  "Bundle Name"
+                                                                                                 },
+                                                                                 "install":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "title":  "Install",
+                                                                                                 "default":  true
+                                                                                             }
+                                                                             },
+                                                              "type":  "object",
+                                                              "required":  [
+                                                                               "src_dir"
+                                                                           ],
+                                                              "title":  "PackageRequest"
+                                                          },
+                                       "ReverseEngineerRequest":  {
+                                                                      "properties":  {
+                                                                                         "dataset_dir":  {
+                                                                                                             "type":  "string",
+                                                                                                             "title":  "Dataset Dir",
+                                                                                                             "default":  "metadata/datasets"
+                                                                                                         },
+                                                                                         "output_path":  {
+                                                                                                             "type":  "string",
+                                                                                                             "title":  "Output Path",
+                                                                                                             "default":  "metadata/datasets/training_data.json"
+                                                                                                         }
+                                                                                     },
+                                                                      "type":  "object",
+                                                                      "title":  "ReverseEngineerRequest"
+                                                                  },
+                                       "SimulateRequest":  {
+                                                               "properties":  {
+                                                                                  "samples_path":  {
+                                                                                                       "type":  "string",
+                                                                                                       "title":  "Samples Path",
+                                                                                                       "default":  "metadata/datasets/training_data.json"
+                                                                                                   },
+                                                                                  "max_samples":  {
+                                                                                                      "type":  "integer",
+                                                                                                      "title":  "Max Samples",
+                                                                                                      "default":  10
+                                                                                                  }
+                                                                              },
+                                                               "type":  "object",
+                                                               "title":  "SimulateRequest"
+                                                           },
+                                       "TaskRequest":  {
+                                                           "properties":  {
+                                                                              "task_type":  {
+                                                                                                "type":  "string",
+                                                                                                "title":  "Task Type"
+                                                                                            },
+                                                                              "payload":  {
+                                                                                              "additionalProperties":  true,
+                                                                                              "type":  "object",
+                                                                                              "title":  "Payload"
+                                                                                          },
+                                                                              "intent":  {
+                                                                                             "anyOf":  [
+                                                                                                           {
+                                                                                                               "type":  "string"
+                                                                                                           },
+                                                                                                           {
+                                                                                                               "type":  "null"
+                                                                                                           }
+                                                                                                       ],
+                                                                                             "title":  "Intent"
+                                                                                         }
+                                                                          },
+                                                           "type":  "object",
+                                                           "required":  [
+                                                                            "task_type",
+                                                                            "payload"
+                                                                        ],
+                                                           "title":  "TaskRequest"
+                                                       },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   }
+                   }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Evolved from creative_mode",
+  "weights": {
+    "platform_api_engine.response_generation": 0.4,
+    "dataset_engine.reverse_engineering": 0.3,
+    "simulation_engine.emergence": 0.3
+  }
+}
